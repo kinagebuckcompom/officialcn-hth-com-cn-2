@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kinagebuckcompom.github.io/officialcn-hth-com-cn-2/sitemap.xml
