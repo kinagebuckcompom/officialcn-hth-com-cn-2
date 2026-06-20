@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简明指南 · hth.com 知识库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f9fafc;
+            color: #1e293b;
+            line-height: 1.65;
+            padding: 2rem 1.25rem;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        /* 窄正文宽度，清晰呼吸感 */
+        .text-body {
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 页眉小标 */
+        .site-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.75rem;
+            margin-bottom: 2.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .site-label span {
+            font-weight: 500;
+            color: #334155;
+        }
+        .badge {
+            background: #eef2ff;
+            color: #4338ca;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        /* 主标题区 */
+        .hero {
+            margin-bottom: 3rem;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: #0f172a;
+            margin-bottom: 0.4rem;
+        }
+        .hero .sub {
+            font-size: 1rem;
+            color: #475569;
+            border-left: 3px solid #cbd5e1;
+            padding-left: 1rem;
+            margin-top: 0.25rem;
+        }
+
+        /* 层级标题 */
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 550;
+            letter-spacing: -0.01em;
+            margin: 2rem 0 0.75rem 0;
+            color: #0f172a;
+            border-bottom: 1px dashed #d1d5db;
+            padding-bottom: 0.25rem;
+        }
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 550;
+            margin: 1.5rem 0 0.5rem 0;
+            color: #1e293b;
+        }
+
+        /* 卡片式目录 / 板块 */
+        .index-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0 1.75rem 0;
+        }
+        .index-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem 1.3rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02);
+            transition: box-shadow 0.15s;
+            border: 1px solid #edf2f7;
+        }
+        .index-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.03);
+        }
+        .index-card .card-title {
+            font-weight: 550;
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            color: #0f172a;
+        }
+        .index-card .card-desc {
+            font-size: 0.875rem;
+            color: #475569;
+            line-height: 1.5;
+            margin-top: 0.2rem;
+        }
+        .card-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 0.15rem 0.55rem;
+            border-radius: 10px;
+            margin-right: 0.4rem;
+            margin-top: 0.3rem;
+        }
+
+        /* 说明区块（强调信息） */
+        .note-box {
+            background: #f8fafc;
+            border-left: 4px solid #94a3b8;
+            padding: 1rem 1.25rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+        .note-box strong {
+            color: #0f172a;
+            font-weight: 550;
+        }
+
+        /* 提示区 */
+        .tip-area {
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 1.25rem 1.4rem;
+            margin: 2rem 0;
+        }
+        .tip-area .tip-title {
+            font-weight: 550;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            color: #334155;
+            margin-bottom: 0.4rem;
+        }
+        .tip-area p {
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* 相关信息区（FAQ摘要 / 参考） */
+        .faq-summary {
+            margin: 2rem 0 1.5rem 0;
+        }
+        .faq-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e9edf2;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-q {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #1e293b;
+            margin-bottom: 0.15rem;
+        }
+        .faq-a {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        /* 链接样式 */
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.1s;
+        }
+        a:hover {
+            border-bottom-color: #2563eb;
+        }
+        .inline-link {
+            font-weight: 500;
+        }
+
+        /* 底部 */
+        .footer-note {
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            color: #64748b;
+            text-align: center;
+        }
+
+        @media (min-width: 540px) {
+            .index-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 页眉小标 -->
+    <div class="site-label">
+        <span>知识库 · 简明索引</span>
+        <span class="badge">beta</span>
+    </div>
+
+    <!-- hero -->
+    <div class="hero text-body">
+        <h1>hth.com 使用指北</h1>
+        <div class="sub">信息组织 · 场景指南 · 访问备忘</div>
+    </div>
+
+    <!-- 目录感卡片：四个核心模块 -->
+    <div class="index-grid">
+        <div class="index-card">
+            <div class="card-title">📋 平台概览</div>
+            <div class="card-desc">了解服务边界、主要内容类型与更新节奏。适合首次接触时建立整体认知。</div>
+            <span class="card-tag">入门</span>
+            <span class="card-tag">框架</span>
+        </div>
+        <div class="index-card">
+            <div class="card-title">🔐 访问与安全</div>
+            <div class="card-desc">推荐环境、网络配置、隐私注意事项。确保连接过程清晰可靠。</div>
+            <span class="card-tag">环境</span>
+            <span class="card-tag">提醒</span>
+        </div>
+        <div class="index-card">
+            <div class="card-title">🧭 功能索引</div>
+            <div class="card-desc">按场景排列常用路径：检索、设置、交互。减少试错成本。</div>
+            <span class="card-tag">效率</span>
+        </div>
+        <div class="index-card">
+            <div class="card-title">📎 关联资源</div>
+            <div class="card-desc">文档、更新日志、社区讨论。外部参考与延伸阅读。</div>
+            <span class="card-tag">扩展</span>
+        </div>
+    </div>
+
+    <!-- 说明区：简明指南 -->
+    <div class="text-body">
+        <h2>简明指南</h2>
+        <p>使用 <a href="https://beta-zh-hth.com" class="inline-link">hth.com</a> 前，建议先阅读本页摘要。以下要点可帮助你快速建立操作基线：</p>
+        <ul style="padding-left: 1.2rem; margin: 0.8rem 0 1.2rem 0; color: #334155; line-height: 1.7;">
+            <li>确认网络环境能够正常解析目标域名；</li>
+            <li>浏览器保持最新版本，启用标准安全配置；</li>
+            <li>留意页面语言与区域设定，部分功能可能依赖本地化参数；</li>
+            <li>如遇异常状态，优先检查浏览器控制台与官方状态页面。</li>
+        </ul>
+
+        <!-- 提示区 -->
+        <div class="tip-area">
+            <div class="tip-title">⚠️ 访问提醒</div>
+            <p>请通过浏览器直接访问 <a href="https://beta-zh-hth.com" class="inline-link">hth.com</a>，避免使用第三方聚合链接或未经验证的镜像。首次加载时如出现证书提示，请核对域名是否为 beta-zh-hth.com。切勿向任何非官方渠道提交账户或凭证信息。</p>
+        </div>
+
+        <!-- 相关信息区：FAQ 摘要 -->
+        <h2>相关信息</h2>
+        <div class="faq-summary">
+            <div class="faq-item">
+                <div class="faq-q">Q: 是否需要注册才能使用大多数功能？</div>
+                <div class="faq-a">部分内容允许匿名浏览，但个性化或持久化功能通常要求注册。具体范围以实际页面提示为准。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Q: 是否有推荐的浏览器或设备？</div>
+                <div class="faq-a">Chromium 系、Firefox 及 Safari 最新稳定版均可良好兼容。移动端建议使用系统自带浏览器或主流第三方浏览器。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Q: 如何反馈问题或提出建议？</div>
+                <div class="faq-a">通过站点内置反馈入口（通常位于页脚或设置菜单）提交，或发送邮件至维护团队（地址见关于页面）。</div>
+            </div>
+        </div>
+
+        <!-- 额外的提示：可靠访问 -->
+        <div class="note-box">
+            <strong>可靠访问基线：</strong> 始终从地址栏手动输入 <a href="https://beta-zh-hth.com" class="inline-link">hth.com</a> 开始，并核对 SSL 证书信息。如需保存书签，请直接收藏当前域名，不要依赖第三方跳转。
+        </div>
+
+        <!-- 结尾简述 -->
+        <p style="font-size:0.9rem; color:#475569; margin: 1.5rem 0 0.5rem 0;">
+            本页内容基于当前公开信息整理，未来可能随版本迭代调整。定期查阅知识库获取最新标注。
+        </p>
+    </div>
+
+    <div class="footer-note">
+        <span>知识库入口 · 更新于最近版本</span>
+    </div>
+
+</div>
+</body>
+</html>
