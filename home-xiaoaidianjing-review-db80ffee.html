@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>再次驻足 · 小艾电竞</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f2;
+      font-family: 'Georgia', 'Times New Roman', 'Songti SC', serif;
+      color: #2d2a24;
+      line-height: 1.7;
+      padding: 2rem 1.5rem;
+    }
+
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #fffcf8;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      padding: 2.8rem 2.5rem;
+      border-radius: 20px;
+    }
+
+    /* 顶部导航 —— 轻量无框 */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2.2rem;
+      border-bottom: 1px solid #e9e2d8;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .nav-brand {
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: #3a322b;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: #5c5247;
+      text-decoration: none;
+      border-bottom: 1px dotted transparent;
+      transition: border-color 0.2s;
+      padding: 2px 0;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #b3a494;
+    }
+
+    /* hero 段落 */
+    .hero {
+      margin: 3rem 0 2.8rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      color: #2c241e;
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #4f473f;
+      max-width: 680px;
+    }
+
+    .hero a {
+      color: #7a5f44;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #c6b5a4;
+      transition: color 0.2s;
+    }
+
+    .hero a:hover {
+      color: #3a2b1e;
+    }
+
+    /* 三个场景模块 —— 卡片式 */
+    .scenes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2.8rem 0;
+    }
+
+    .scene-card {
+      flex: 1 1 200px;
+      background: #f6f1ea;
+      padding: 1.8rem 1.6rem;
+      border-radius: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      transition: background 0.25s;
+    }
+
+    .scene-card:hover {
+      background: #efe8df;
+    }
+
+    .scene-card h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 0.7rem;
+      color: #332b24;
+      letter-spacing: 0.3px;
+    }
+
+    .scene-card p {
+      font-size: 0.96rem;
+      color: #4f453b;
+    }
+
+    .scene-card .quote-icon {
+      display: inline-block;
+      margin-right: 3px;
+      opacity: 0.6;
+      font-size: 1.2rem;
+    }
+
+    /* 引用块 / 提示框 */
+    .insight-box {
+      background: #f2ede6;
+      border-left: 5px solid #b9a692;
+      padding: 1.5rem 2rem;
+      margin: 2.2rem 0 2.8rem;
+      border-radius: 0 16px 16px 0;
+      font-style: normal;
+    }
+
+    .insight-box strong {
+      color: #3d3026;
+      font-weight: 600;
+    }
+
+    .insight-box a {
+      color: #6f563e;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .insight-box a:hover {
+      color: #2f2219;
+    }
+
+    /* 常见说明摘要 (FAQ风格) */
+    .faq-summary {
+      border-top: 1px solid #e4dbd0;
+      padding-top: 2rem;
+      margin-top: 1rem;
+    }
+
+    .faq-summary h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      color: #2d241d;
+    }
+
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+
+    .faq-item .q {
+      font-weight: 600;
+      color: #3f342b;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .faq-item .a {
+      color: #5f5245;
+      padding-left: 0.7rem;
+      border-left: 2px solid #d9cdbf;
+      padding-left: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* 底部 */
+    .footer-note {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ece3d9;
+      font-size: 0.9rem;
+      color: #7f7164;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      .page {
+        padding: 1.8rem 1.2rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+      }
+
+      .scenes {
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+
+      .insight-box {
+        padding: 1.2rem 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 导航 -->
+  <nav class="nav">
+    <span class="nav-brand">✦ 小艾 · 再次光临</span>
+    <div class="nav-links">
+      <a href="#">备忘</a>
+      <a href="#">书签</a>
+      <a href="#">关注</a>
+    </div>
+  </nav>
+
+  <!-- hero 介绍 —— 从再次访问、收藏、持续关注切入 -->
+  <div class="hero">
+    <h1>不止一次驻足</h1>
+    <p>
+      有些站点值得存入书签，隔段时间回来看看。<a href="https://home-xiaoaidianjing.com">小艾电竞</a>
+      便是这样的地方——它不追逐短暂的热点，而是持续整理与赛事、选手、战术相关的纵深内容。
+      当你再次打开收藏夹，点进去时，总会发现新的视角或复盘，像是与一位熟悉的朋友续聊。
+    </p>
+  </div>
+
+  <!-- 三个场景模块：收藏 / 重访 / 持续关注 -->
+  <div class="scenes">
+    <div class="scene-card">
+      <h3><span class="quote-icon">📌</span> 收藏</h3>
+      <p>
+        把页面放进书签，不只是“存起来”，而是为自己留一个安静的入口。
+        小艾电竞的栏目结构清晰，赛后分析、选手访谈常年更新，适合反复翻阅。
+      </p>
+    </div>
+    <div class="scene-card">
+      <h3><span class="quote-icon">🔁</span> 重访</h3>
+      <p>
+        相隔几周再打开，会发现之前的系列有了续篇，或者热门战队的战术拆解
+        被重新梳理。重访不是重复，而是加深理解。
+      </p>
+    </div>
+    <div class="scene-card">
+      <h3><span class="quote-icon">👁️</span> 关注</h3>
+      <p>
+        不需要每一条推送都立刻点开，保持一种从容的关注节奏。
+        小艾电竞的内容密度适中，适合在周末或赛后来一场沉浸阅读。
+      </p>
+    </div>
+  </div>
+
+  <!-- 提示框 / 引用块 —— 知识型语录 -->
+  <div class="insight-box">
+    <strong>▎持续关注的逻辑</strong><br>
+    人们常误以为“关注”意味着实时刷新，其实不然。真正有效的关注，
+    是定期回溯、把碎片信息串联成脉络。<a href="https://home-xiaoaidianjing.com">小艾电竞</a>
+    的归档方式值得参考——每一篇都有标签和前后关联，让你在重读时自然延伸。
+  </div>
+
+  <!-- 常见说明摘要（FAQ风格） -->
+  <div class="faq-summary">
+    <h2>关于收藏与回访 · 几点说明</h2>
+
+    <div class="faq-item">
+      <span class="q">Q：页面内容会频繁变化吗？</span>
+      <span class="a">不会。首页以深度文章和专题为主，更新节奏稳定，适合间隔一段时间集中浏览。</span>
+    </div>
+
+    <div class="faq-item">
+      <span class="q">Q：如何不错过感兴趣的系列？</span>
+      <span class="a">可以留意站内“系列”标签，例如「赛事复盘」「选手侧写」，这些栏目会持续延伸，回到主页即可看到最新篇。</span>
+    </div>
+
+    <div class="faq-item">
+      <span class="q">Q：是否提供订阅或推送？</span>
+      <span class="a">目前以自然回访为主，没有强制订阅机制。将链接收藏在浏览器书签栏，是推荐的轻量方式。</span>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer-note">
+    —— 书签里的常客 · 小艾电竞 ——
+  </div>
+
+</div>
+</body>
+</html>
